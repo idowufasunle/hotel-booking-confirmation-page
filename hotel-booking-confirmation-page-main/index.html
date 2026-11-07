@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              fraunces: ["Fraunces", "serif"],
+              dmSans: ["DM Sans", "sans-serif"],
+              dmMono: ["DM Mono", "monospace"],
+              frauncesItalic: ["Fraunces Italic", "serif"],
+            },
+
+            colors: {
+              primary: "hsl(32, 20%, 29%)",
+              secondary: "hsl(45, 100%, 74%)",
+              tertiary: "hsl(22, 72%, 56%)",
+              accent: "hsl(40, 60%, 98%)",
+
+              blue: "hsl(230, 49%, 56%)",
+              rose: "hsl(340, 48%, 52%)",
+
+              neutral: {
+                0: "hsl(0, 0%, 100%)",
+                50: "hsl(40, 60%, 98%)",
+                100: "hsl(35, 60%, 96%)",
+                200: "hsl(30, 24%, 93%)",
+                400: "hsl(36, 22%, 86%)",
+                600: "hsl(33, 17%, 41%)",
+                700: "hsl(32, 20%, 29%)",
+                800: "hsl(33, 22%, 20%)",
+                900: "hsl(33, 15%, 15%)",
+              },
+              terracotta: {
+                400: "hsl(22, 72%, 56%)",
+                500: "hsl(18, 62%, 47%)",
+                600: "hsl(15, 74%, 41%)",
+                700: "hsl(15, 69%, 37%)",
+              },
+              sun: {
+                50: "hsl(41, 100%, 93%)",
+                200: "hsl(45, 100%, 74%)",
+                300: "hsl(44, 84%, 75%)",
+                500: "hsl(42, 83%, 58%)",
+              },
+            },
+
+            backgroundImage: {
+              sideSun: "url('./assets/images/icon-weather.svg')",
+              terracottaSun: "url('./assets/images/illustration-sun.svg')",
+              terracottaGradient:
+                "linear-gradient(135deg, hsl(15, 69%, 37%) 0%, hsl(15, 69%, 37%) 100%)",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Frontend Mentor | Hotel booking confirmation page</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 8px;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body
+    class="font-fraunces bg-accent text-primary min-h-[100dvh-4rem] p-3"
+  >
+    <div
+      class="header flex justify-between items-center border-b border-primary/20 md:hidden"
+    >
+      <div>
+        <img
+          src="./assets/images/logo.svg"
+          alt="Maison Soleil logo"
+          class="logo"
+        />
+      </div>
+
+      <div class="sidebar-toggle-button">
+        <img
+          src="./assets/images/icon-menu.svg"
+          alt="Open sidebar"
+          class="menu-icon"
+        />
+      </div>
+    </div>
+    <!-- Sidebar starts -->
+    <div
+      class="sidebar bg-accent text-primary p-3 w-[60dvw] md:max-w-[20dvw] hidden md:flex md:flex-col h-[100dvh] border-r border-primary/20 fixed z-50 top-0 left-0"
+    >
+      <div
+        class="sidebar-header flex justify-between border-b border-primary/20 pb-3 mb-3"
+      >
+        <img
+          src="./assets/images/logo.svg"
+          alt="Maison Soleil logo"
+          class="logo"
+        />
+        <div class="sidebar-toggle button md:hidden">
+          <img
+            src="./assets/images/icon-close.svg"
+            alt="Close sidebar"
+            class="close-icon"
+          />
+        </div>
+      </div>
+
+      <!-- Guest navigation -->
+
+      <div class="sidebar-content flex flex-col justify-between h-full">
+        <nav class="guest-nav">
+          <ul class="flex flex-col gap-3">
+            <li
+              class="flex items-center gap-1 hover:bg-neutral-0 hover:text-neutral-900"
+            >
+              <img src="./assets/images/icon-bed.svg" alt="Your stay" />
+              <a href="#">Your stay</a>
+            </li>
+            <li
+              class="flex items-center gap-1 hover:bg-neutral-0 hover:text-neutral-900"
+            >
+              <img src="./assets/images/icon-house.svg" alt="The house" />
+              <a href="#">The house</a>
+            </li>
+            <li
+              class="flex items-center gap-1 hover:bg-neutral-0 hover:text-neutral-900"
+            >
+              <img src="./assets/images/icon-pin.svg" alt="Around town" />
+              <a href="#">Around town</a>
+            </li>
+            <li
+              class="flex items-center gap-1 hover:bg-neutral-0 hover:text-neutral-900"
+            >
+              <img
+                src="./assets/images/icon-breakfast-outline.svg"
+                alt="Breakfast"
+              />
+              <a href="#">Breakfast</a>
+            </li>
+            <li
+              class="flex items-center gap-1 hover:bg-neutral-0 hover:text-neutral-900"
+            >
+              <img src="./assets/images/icon-mail.svg" alt="Messages" />
+              <a href="#">Messages</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <div
+            class="local-weather font-semibold text-xs text-primary/70 bg-sideSun hover:bg-sun-200/50 bg-[right_-15px_bottom_40px] bg-no-repeat bg-sun-50 p-3 rounded-lg mt-6"
+          >
+            <h2 class="">TODAY IN CASSIS</h2>
+            <p class="text-2xl font-bold text-neutral-900">27°</p>
+            <p>Sunny · light breeze</p>
+          </div>
+
+          <div
+            class="footer mt-6 text-primary/70 text-sm font-dmMono border-t border-primary/20 pt-3"
+          >
+            <p>EST. 1987</p>
+            <p>MAISON SOLEIL · 12 RUE DES OLIVIERS · CASSIS</p>
+            <p>© 2026 MAISON SOLEIL</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar ends -->
+
+    <!-- Main content starts -->
+    <main
+      class="main-content w-full m-1 h-full md:fixed md:top-0 md:right-[0%] md:w-[78%] "
+    >
+      <div
+        class="main-header flex flex-col md:flex md:flex-row md:justify-between md:items-center"
+      >
+        <div class="main-header-left">
+          <p class="text-primary/70 font-dmSans">BOOKING · CONFIRMED</p>
+          <p class="text-2xl">
+            Bienvenue, <i class="text-rose font-frauncesItalic">Kaptain.</i>
+          </p>
+        </div>
+
+        <div
+          class="main-header-right flex justify-center items-center my-2 gap-1 md:mt-0"
+        >
+          <button
+            class="bg-accent py-1.5 md:px-2 text-primary max-w-[150px] w-full md:w-auto border border-primary/20 rounded-3xl font-dmSans font-bold hover:bg-primary hover:text-accent hover:transition hover:duration-300 text-sm"
+          >
+            Print receipt
+          </button>
+          <button
+            class="bg-primary py-3 md:px-2 text-accent max-w-[150px] md:w-auto w-full rounded-3xl font-dmSans text-xs md:font-bold hover:bg-accent hover:text-primary border border-primary/20 hover:transition hover:duration-300"
+          >
+            Add to calendar
+          </button>
+        </div>
+      </div>
+
+      <!-- Booking cards start -->
+
+      <div
+        class="card_container flex justify-center flex-col sm:flex sm:flex-row relative sm:items-center sm:gap-0"
+      >
+        <!-- Welcome card -->
+
+        <div
+          class="welcome_card md:origin-bottom-right rotate-[2deg] md:rotate-[5deg] md:relative left-[25%] z-10 text-sun-50 bg-gradient-to-t from-terracotta-700 to-terracotta-400 bg-no-repeat md:max-w-[300px] w-full rounded-xl shadow-md p-5 hover:scale-105 hover:transition hover:duration-300 hover:z-10"
+        >
+          <div
+            class="welcome_card_header flex justify-between border-t border-dashed border-sun-50 mt-2"
+          >
+            <h2 class="font-frauncesItalic text-xs mt-1">WELCOME CARD</h2>
+            <div class="max-w-[50px] aspect-square">
+              <img
+                src="./assets/images/illustration-sun.svg"
+                alt="Sun illustration"
+                class="sun_illustration"
+              />
+            </div>
+          </div>
+          <p class="font-frauncesItalic text-xl text-sun-200">
+            <i>
+              A note from your host,
+              <span class="font-bold text-sun-50 font-fraunces">Margaux</span>.
+            </i>
+          </p>
+          <p class="text-xs mt-2 max-w-[45ch]">
+            We're so glad you're coming. The shutters will be open, the lemonade
+            cold, and the cat - Poivre - pretending not to notice you.
+          </p>
+
+          <div class="mt-10">
+            <p class="text-xs font-bold">Room</p>
+            <p class="">La Garrigue</p>
+          </div>
+        </div>
+
+        <!-- Receipt card -->
+
+        <div
+          class="receipt_card md:origin-bottom-left rotate-[-3deg] md:rotate-[-5deg] md:relative right-[32.5%] z-5 gap-4 bg-neutral-0 rounded-lg shadow-md md:max-w-[300px] w-full p-3 my-2 hover:scale-105 hover:transition hover:duration-300 hover:z-10"
+        >
+          <div
+            class="receipt_card_header flex justify-between items-center border-b border-primary/20 pb-2"
+          >
+            <div class="receipt_card_header_left">
+              <p class="text-primary/70 text-xs">RECEIPT</p>
+              <p class="text-xl">Your stay</p>
+            </div>
+
+            <div
+              class="receipt_card_header_right text-primary/70 text-xs text-right"
+            >
+              <p class="">№ MS-2026</p>
+              <p class="">0421-AH</p>
+            </div>
+          </div>
+
+          <div
+            class="receipt_card_check flex justify-between text-primary/70 text-center border-b border-primary/20"
+          >
+            <div class="check_in p-2">
+              <p class="text-xs">Check in</p>
+              <p class="text-2xl text-primary font-bold">25 Apr</p>
+              <p class="text-xs">Saturday · 15:00</p>
+            </div>
+
+            <div class="check_out p-2">
+              <p class="text-xs">Check out</p>
+              <p class="text-2xl text-primary font-bold">29 Apr</p>
+              <p class="text-xs">Wednesday · 11:00</p>
+            </div>
+          </div>
+
+          <div
+            class="receipt_card_body flex justify-between items-center gap-4 text-xs mt-2"
+          >
+            <p class="">Room · La Garrigue · 4 nights</p>
+            <p class="">€ 620.00</p>
+          </div>
+
+          <div
+            class="receipt_card_body flex justify-between items-center text-xs py-2"
+          >
+            <p class="">Breakfast x 2 guests</p>
+            <p class="">€ 96.00</p>
+          </div>
+
+          <div
+            class="receipt_card_body flex justify-between items-center text-xs mb-2"
+          >
+            <p class="">Tourist tax</p>
+            <p class="">€ 14.40</p>
+          </div>
+
+          <div
+            class="receipt_card_footer flex justify-between items-center border-t border-primary/20"
+          >
+            <p class="text-xs text-primary/70">TOTAL PAID</p>
+            <p class="font-bold text-lg">€ 730.40</p>
+          </div>
+
+          <div class="receipt_card_footer flex justify-between items-center">
+            <p class="text-xs text-primary/70">PAID · WISE · GBP</p>
+            <img
+              src="./assets/images/icon-barcode.svg"
+              alt="Barcode"
+              class="barcode"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking cards end -->
+      <div class="hidden md:flex md:items-center md:justify-center gap-2">
+        <img src="./assets/images/icon-sparkle.svg" alt="sparkle" />
+        <h2>HOVER TO FAN</h2>
+        <img src="./assets/images/icon-sparkle.svg" alt="sparkle" />
+      </div>
+
+      <div
+        class="footer_cards flex justify-center flex-col sm:flex sm:flex-col md:flex md:flex-row items-center gap-6"
+      >
+        <!-- Arrival -->
+
+        <div
+          class="arrival_card rounded-lg flex-1 w-full md:max-w-sm shadow-md bg-neutral-0 p-4 hover:scale-105 hover:transition hover:duration-300"
+        >
+          <div
+            class="text-terracotta-700 flex justify-between items-center my-2"
+          >
+            <div class="flex items-center gap-1">
+              <img
+                class="bg-terracotta-700 rounded-lg overflow-hidden"
+                src="./assets/images/icon-key.svg"
+                alt="key"
+              />
+              <h2>ARRIVAL</h2>
+            </div>
+            <h2 class="font-bold text-xl">01</h2>
+          </div>
+
+          <div class="">
+            <p class="text-2xl font-bold my-2">Check-in from 15:00</p>
+            <p class="text-sm text-primary/70 my-2">Sat, 25 April</p>
+            <p class="my-2 text-sm max-w-[30ch]">
+              Ring the brass bell by the blue door. If we're at the market, the
+              key is in the terracotta pot by the olive tree.
+            </p>
+          </div>
+        </div>
+
+        <!-- Wifi -->
+
+        <div
+          class="wifi_card rounded-lg shadow-md flex-1 w-full md:max-w-sm py-2 px-4 bg-neutral-0 hover:scale-105 hover:transition hover:duration-300"
+        >
+          <div class="text-blue flex justify-between items-center my-2">
+            <div class="flex items-center gap-1">
+              <img
+                class="bg-blue rounded-lg overflow-hidden p-1"
+                src="./assets/images/icon-wifi.svg"
+                alt="key"
+              />
+              <h2>WIFI</h2>
+            </div>
+            <h2 class="font-bold text-xl">02</h2>
+          </div>
+
+          <div class="">
+            <p class="text-2xl font-bold my-2">Le Soleil · Guest</p>
+            <p class="text-sm text-primary/70 my-2">Password below</p>
+
+            <div
+              class="flex items-center justify-between bg-primary/10 hover:bg-primary/20 text-xs rounded-xl my-2 p-2 gap-4"
+            >
+              <p class="">NETWORK</p>
+              <p class="">Le Soleil · Guest</p>
+            </div>
+
+            <div
+              class="flex justify-between items-center bg-primary/10 hover:bg-primary/20 text-xs rounded-xl my-2 p-1 gap-4"
+            >
+              <p class="">PASSWORD</p>
+
+              <div class="flex items-center justify-between gap-1">
+                <p id="wifi-password" class="">soleil-2026</p>
+                <button id="copy-btn"
+                  class="bg-accent text-primary border border-primary/20 px-2 rounded-3xl font-dmSans font-bold hover:bg-primary hover:text-accent hover:transition hover:duration-300 text-sm"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakfast -->
+
+        <div
+          class="breakfast_card rounded-lg flex-1 w-full md:max-w-sm shadow-md bg-neutral-0 p-4 hover:scale-105 hover:transition hover:duration-300"
+        >
+          <div class="text-rose flex justify-between items-center my-2">
+            <div class="flex items-center gap-1">
+              <img
+                class="bg-rose rounded-lg overflow-hidden p-1"
+                src="./assets/images/icon-breakfast.svg"
+                alt="key"
+              />
+              <h2>BREAKFAST</h2>
+            </div>
+            <h2 class="font-bold text-xl">03</h2>
+          </div>
+
+          <div class="">
+            <p class="text-2xl font-bold my-2">Served 8 - 10:30</p>
+            <p class="text-sm text-primary/70 my-2">On the terrace</p>
+            <p class="my-2 text-sm max-w-[30ch]">
+              Fresh figs, Marseille honey, pain au levain, and espresso.
+              Gluten-free option? Leave a note the night before.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Guest info row ends -->
+
+    <!-- Main content ends -->
+
+    <footer
+      class="attribution hidden"
+    >
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by
+      <a target="_blank" href="https://github.com/IdowuFasunle">Idowu Fasunle</a
+      >.
+    </footer>
+
+    <script>
+      const sidebarToggleButton = document.querySelector(
+        ".sidebar-toggle-button",
+      );
+      const sidebar = document.querySelector(".sidebar");
+      const closeIcon = document.querySelector(".close-icon");
+
+      sidebarToggleButton.addEventListener("click", () => {
+        sidebar.classList.toggle("hidden");
+      });
+
+      closeIcon.addEventListener("click", () => {
+        sidebar.classList.add("hidden");
+      });
+
+      const copyBtn = document.getElementById('copy-btn');
+const wifiPassword = document.getElementById('wifi-password');
+
+copyBtn.addEventListener('click', async () => {
+  try {
+    const textToCopy = wifiPassword.textContent.trim();
+    
+    await navigator.clipboard.writeText(textToCopy);
+    
+    const originalText = copyBtn.textContent;
+    copyBtn.textContent = 'Copied!';
+    
+    setTimeout(() => {
+      copyBtn.textContent = originalText;
+    }, 2000);
+    
+  } catch (err) {
+    console.error('Failed to copy text: ', err);
+  }
+});
+    </script>
+  </body>
+</html>
